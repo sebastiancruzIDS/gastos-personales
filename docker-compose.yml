@@ -1,0 +1,25 @@
+services:
+  db:
+    image: mysql:8.0
+    environment:
+      MYSQL_DATABASE: gastosdb
+      MYSQL_USER: gastos
+      MYSQL_PASSWORD: gastos123
+      MYSQL_ROOT_PASSWORD: rootpass123
+    ports:
+      - "3306:3306"
+    volumes:
+      - db_data:/var/lib/mysql
+
+  app:
+    build: .
+    environment:
+      DATABASE_URL: mysql+pymysql://gastos:gastos123@db:3306/gastosdb
+      SECRET_KEY: supersecret
+    ports:
+      - "5000:5000"
+    depends_on:
+      - db
+
+volumes:
+  db_data:
